@@ -1766,6 +1766,14 @@ const RULE_GROUPS = [
     punishments: ["Пред / Варн", "Мут от 1 до 2 ч", "Бан: на крайний случай"],
     motto: "Вряд ли участникам будет комфортно наблюдать за конфликтом!",
   },
+  {
+    title: "Вливание Нью",
+    items: [
+      { text: "❕В первую неделю после вступления администрация активно помогает вам освоиться в чате. Когда этот срок истекает, адаптация заканчивается — дальше поддерживать общение во флуде нужно самостоятельно." },
+    ],
+    punishments: [],
+    motto: "",
+  },
 ];
 
 // Интерактивы
@@ -1818,14 +1826,17 @@ const CLEANUP = {
 
   // Норма: сколько соо нужно набрать за неделю
   norms: [
-    { who: "Участники",     note: "",                    amount: 120, penalty: "1 Пред" },
-    { who: "Администрация", note: "кроме монтажёров",    amount: 250, penalty: "1 Пред" },
+    { who: "Участники",     note: "", amount: 190, penalty: "См. систему недонабора ниже" },
+    { who: "Администрация", note: "", amount: 310, penalty: "См. систему недонабора ниже" },
   ],
 
-  // Если набрал сильно меньше нормы
+  // Недонабор: пороги и соответствующие меры
   shortfalls: [
-    { who: "Участники",     amount: 50, penalty: "Пред 2 недели" },
-    { who: "Администрация", amount: 75, penalty: "Пред 2 недели + Пред" },
+    { who: "Участники", amount: 150, condition: "меньше", penalty: "Пред на месяц" },
+    { who: "Участники", amount: 50, condition: "меньше", penalty: "Бан" },
+    { who: "Администрация", amount: 250, condition: "меньше", penalty: "Пред на месяц" },
+    { who: "Администрация", amount: 200, condition: "меньше", penalty: "Понижение должности" },
+    { who: "Администрация", amount: 150, condition: "меньше", penalty: "Бан" },
   ],
 
   notes: [
@@ -1857,7 +1868,7 @@ const ROLES = [
   ["Ута", "staff"],
   ["Итори", "taken"],
   ["Энджи Кома", "free"],
-  ["Кая Ирими", "free"],
+  ["Кая Ирими", "taken"],
   ["Нишики Нишио", "taken"],
   ["Кими Нишио", "taken"],
   ["Шу Цукияма", "staff"],
@@ -1875,11 +1886,11 @@ const ROLES = [
   ["Таке Хирако", "free"],
   ["Сейдо Такизава", "taken"],
   ["Хидейоши Нагачика", "taken"],
-  ["Рома Хойто", "taken"],
-  ["Донато Порпора", "free"],
+  ["Рома Хойто", "free"],
+  ["Донато Порпора", "taken"],
   ["Норо", "taken"],
   ["Татара", "taken"],
-  ["Якумо Оомори", "free"],
+  ["Якумо Оомори", "taken"],
   ["Нико", "free"],
   ["Ичими", "free"],
   ["Косуке Ходжи", "free"],
@@ -1889,14 +1900,14 @@ const ROLES = [
   ["Таиши Фура", "free"],
   ["Сайко Йонебаяши", "taken"],
   ["Куки Урие", "free"],
-  ["Тоору Мицуки", "free"],
+  ["Тоору Мицуки", "taken"],
   ["Хаджиме Хазуки", "free"],
   ["Кийоко Аура", "free"],
   ["Хайсе Сасаки", "staff"],
   ["Фурута Нимура", "taken"],
   ["Марис Стелла(Кошка Акиры)", "taken"],
   ["Минами Уруку", "free"],
-  ["Хаира Ихей", "free"],
+  ["Хаира Ихей", "taken"],
   ["Ширазу Гинши", "free"],
   ["Хетаре", "taken"],
 ];
@@ -2015,8 +2026,8 @@ $("rulesList").innerHTML = RULE_GROUPS.map((g) => {
   const items = g.items.map((it) => `
     <li>
       ${it.text}
-      ${it.list ? `<ul>${it.list.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}
-      ${it.note ? `<div class="rule-note">${it.note}</div>` : ""}
+      \( {it.list ? `<ul> \){it.list.map((x) => `<li>${x}</li>`).join("")}</ul>` : ""}
+      \( {it.note ? `<div class="rule-note"> \){it.note}</div>` : ""}
     </li>`).join("");
 
   const steps = g.punishments
@@ -2024,16 +2035,15 @@ $("rulesList").innerHTML = RULE_GROUPS.map((g) => {
     .join(`<span class="penalty-arrow">→</span>`);
 
   return `
-    <details class="rule reveal">
-      <summary>${g.title}</summary>
+    **Summary:**
+${g.title}
       <div class="rule-body">
         <ul class="rule-items">${items}</ul>
-        <div class="penalty">
+        ${g.punishments.length ? `<div class="penalty">
           <span class="penalty-label">Нарушение:</span>${steps}
-        </div>
-        <p class="motto">${g.motto}</p>
-      </div>
-    </details>`;
+        </div>` : ""}
+        \( {g.motto ? `<p class="motto"> \){g.motto}</p>` : ""}
+      </div>`;
 }).join("");
 
 // Чистка и норма
@@ -2042,19 +2052,19 @@ $("cleanupLegend").textContent =
 
 $("cleanupWhen").innerHTML = `
   <div class="when-icon">${CLEANUP.when.icon}</div>
-  <div><b>${CLEANUP.when.day}</b><span>${CLEANUP.when.time}</span></div>
+  <div><b>\( {CLEANUP.when.day}</b><span> \){CLEANUP.when.time}</span></div>
   <div class="countdown" id="cleanupCountdown"></div>`;
 
 $("cleanupNorms").innerHTML = CLEANUP.norms.map((n) => `
   <div class="norm-card reveal">
-    <div class="norm-who">${n.who}${n.note ? `<small>${n.note}</small>` : ""}</div>
+    <div class="norm-who">\( {n.who} \){n.note ? `<small>${n.note}</small>` : ""}</div>
     <div class="norm-num">${n.amount}<small>соо в неделю</small></div>
     <div class="norm-pen">Не набрал норму: <b>${n.penalty}</b></div>
   </div>`).join("");
 
 $("cleanupShort").innerHTML = CLEANUP.shortfalls.map((f) => `
   <div class="shortfall reveal">
-    <span class="what">Недонабор ${f.amount} соо <small>· ${f.who}</small></span>
+    <span class="what">${f.who}: меньше ${f.amount} соо <small>· ${f.condition || "меньше"}</small></span>
     <span class="arrow-sign">→</span>
     <span class="penalty-step">${f.penalty}</span>
   </div>`).join("");
@@ -2072,7 +2082,7 @@ const IA = INTERACTIVES;
 const weekStrip = WEEK_DAYS.map((d, i) => {
   const on = IA.period.activeDays.includes(i);
   const end = i === IA.period.endDay;
-  return `<div class="day ${on ? "on" : ""}">${d}${end ? "<small>00:00</small>" : ""}</div>`;
+  return `<div class="day \( {on ? "on" : ""}"> \){d}${end ? "<small>00:00</small>" : ""}</div>`;
 }).join("");
 
 $("interGrid").innerHTML = `
@@ -2108,8 +2118,8 @@ function renderRoleFilters() {
   );
 
   $("roleFilters").innerHTML = buttons.map(([key, label, count]) => `
-    <button class="filter ${key === roleFilter ? "active" : ""}" data-filter="${key}">
-      ${label}<small>${count}</small>
+    <button class="filter \( {key === roleFilter ? "active" : ""}" data-filter=" \){key}">
+      \( {label}<small> \){count}</small>
     </button>`).join("");
 }
 
@@ -2153,24 +2163,23 @@ $("staffList").innerHTML = STAFF.map((g) => {
     ? g.people.map((p) => {
         const letter = p.name.charAt(0).toUpperCase();
         const avatar = p.avatar
-          ? `<img src="${p.avatar}" alt="" data-letter="${letter}"
+          ? `<img src="\( {p.avatar}" alt="" data-letter=" \){letter}"
                   onerror="this.replaceWith(document.createTextNode(this.dataset.letter))">`
           : (p.icon || letter);
         const egg = EASTER_EGGS.find((item) => item.tag === p.tag);
 
         return `
-          <div class="person ${p.tag ? "copyable" : ""}" data-tag="${p.tag || ""}">
-            <button class="avatar egg-trigger" type="button" data-egg="${egg ? egg.id : ""}" aria-label="Аватар: ${p.name}">${avatar}</button>
-            <div><b>${p.name}</b>${p.tag ? `<span>${p.tag}</span>` : ""}</div>
+          <div class="person \( {p.tag ? "copyable" : ""}" data-tag=" \){p.tag || ""}">
+            <button class="avatar egg-trigger" type="button" data-egg="${egg ? egg.id : ""}" aria-label="Аватар: \( {p.name}"> \){avatar}</button>
+            <div><b>\( {p.name}</b> \){p.tag ? `<span>${p.tag}</span>` : ""}</div>
           </div>`;
       }).join("")
     : `<span class="empty">Место свободно</span>`;
 
   const details = g.duties.length ? `
-    <details class="duties">
-      <summary>Обязанности</summary>
-      <ul class="tasks">${listHTML(g.duties)}</ul>
-    </details>` : "";
+    **Summary:**
+Обязанности
+      <ul class="tasks">${listHTML(g.duties)}</ul>` : "";
 
   return `
     <div class="rank-card tier-${g.rank} ${g.people.length ? "" : "vacant"} reveal">
@@ -2178,7 +2187,7 @@ $("staffList").innerHTML = STAFF.map((g) => {
       <div>
         <div class="rank-title">
           <h3>${g.title}</h3>
-          ${g.note ? `<span class="tag">${g.note}</span>` : ""}
+          \( {g.note ? `<span class="tag"> \){g.note}</span>` : ""}
         </div>
         <div class="people">${people}</div>
         ${details}
@@ -2299,8 +2308,8 @@ function splitLeft(ms) {
 function countdownCells(ms) {
   const t = splitLeft(ms);
   const cell = (n, label) =>
-    `<div class="cd"><b>${String(n).padStart(2, "0")}</b><span>${label}</span></div>`;
-  return `<div class="cd-row">${cell(t.d, "дн")}${cell(t.h, "ч")}${cell(t.m, "мин")}${cell(t.s, "сек")}</div>`;
+    `<div class="cd"><b>\( {String(n).padStart(2, "0")}</b><span> \){label}</span></div>`;
+  return `<div class="cd-row">\( {cell(t.d, "дн")} \){cell(t.h, "ч")}\( {cell(t.m, "мин")} \){cell(t.s, "сек")}</div>`;
 }
 
 function updateTimers() {
@@ -2473,4 +2482,4 @@ setTimeout(() => splash.classList.add("dismissed"), 1900); // fallback для м
 
   </script>
 </body>
-</html>
+  </html>
