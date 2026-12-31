@@ -1,560 +1,224 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>GONE.Fludd — Мир флексикона</title>
-<meta name="description" content="Фанатский сайт GONE.Fludd. Дискография, флексикон, UFO LUV и вселенная Александра Смирнова.">
-<meta name="theme-color" content="#0a0612">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#07040f;--bg2:#11081c;--card:rgba(28,12,48,.78);
-  --acid:#39ff14;--pink:#ff2d95;--violet:#c77dff;--purple:#7b2cbf;
-  --white:#f4efff;--gray:#a89bbf;--muted:rgba(255,255,255,.06);
-  --glow-a:0 0 22px rgba(57,255,20,.45);
-  --glow-p:0 0 22px rgba(255,45,149,.5);
-  --glow-v:0 0 28px rgba(199,125,255,.45);
-  --r:14px;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--white);line-height:1.55;overflow-x:hidden}
-body.light{--bg:#f3ecff;--bg2:#e9defa;--card:rgba(255,255,255,.9);--white:#1a0a2e;--gray:#5c4d72;--muted:rgba(0,0,0,.05)}
-a{color:inherit}
-img{max-width:100%;display:block}
-button{font-family:inherit}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Новым 2027 годом, Яночка! ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-/* Loader */
-#loader{position:fixed;inset:0;background:var(--bg);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .7s,visibility .7s}
-#loader.hide{opacity:0;visibility:hidden;pointer-events:none}
-.loader-logo{font-family:Orbitron,sans-serif;font-weight:900;font-size:clamp(2rem,9vw,3.8rem);letter-spacing:.12em;background:linear-gradient(90deg,var(--acid),var(--pink),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:pulse 1.4s infinite}
-.loader-bar{width:min(220px,60vw);height:3px;background:rgba(255,255,255,.08);border-radius:3px;margin-top:28px;overflow:hidden}
-.loader-fill{height:100%;width:0;background:linear-gradient(90deg,var(--acid),var(--pink));transition:width .25s}
-@keyframes pulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            position: relative;
+            padding: 40px 20px;
+        }
 
-/* Cursor (desktop) */
-.cur,.cur-dot{position:fixed;pointer-events:none;z-index:99998;border-radius:50%;transform:translate(-50%,-50%)}
-.cur{width:18px;height:18px;border:2px solid var(--acid);transition:width .15s,height .15s,background .15s;mix-blend-mode:difference}
-.cur.on{width:42px;height:42px;background:rgba(57,255,20,.15)}
-.cur-dot{width:5px;height:5px;background:var(--pink)}
-@media(pointer:coarse){.cur,.cur-dot{display:none!important}body{cursor:auto}}
+        /* Снежинки */
+        .snowflake {
+            position: fixed;
+            top: -20px;
+            color: #fff;
+            font-size: 1.2em;
+            animation: fall linear infinite;
+            opacity: 0.8;
+            pointer-events: none;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+            z-index: 1;
+        }
 
-/* Nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:rgba(7,4,15,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(199,125,255,.12);transition:transform .3s}
-nav.hide{transform:translateY(-110%)}
-.logo{font-family:Orbitron,sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:.08em;color:var(--acid);text-decoration:none}
-.nav-links{display:flex;gap:22px;list-style:none}
-.nav-links a{color:var(--gray);text-decoration:none;font-size:.82rem;font-weight:500;letter-spacing:.04em;position:relative;transition:color .2s}
-.nav-links a:hover,.nav-links a.act{color:var(--acid)}
-.nav-links a::after{content:'';position:absolute;left:0;bottom:-3px;width:0;height:2px;background:var(--acid);transition:width .2s}
-.nav-links a:hover::after,.nav-links a.act::after{width:100%}
-.nav-r{display:flex;gap:10px;align-items:center}
-.ibtn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(199,125,255,.28);background:transparent;color:var(--white);cursor:pointer;display:grid;place-items:center;font-size:.95rem;transition:.2s}
-.ibtn:hover{border-color:var(--acid);color:var(--acid);box-shadow:var(--glow-a)}
-.burger{display:none;flex-direction:column;gap:5px;background:0;border:0;cursor:pointer;padding:6px}
-.burger span{width:22px;height:2px;background:var(--white);transition:.25s}
-.m-menu{position:fixed;top:0;right:-100%;width:min(300px,82vw);height:100vh;background:var(--bg2);z-index:1100;padding:72px 24px 32px;transition:right .35s cubic-bezier(.4,0,.2,1);border-left:1px solid rgba(199,125,255,.18)}
-.m-menu.open{right:0}
-.m-menu a{display:block;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.05);font-family:Orbitron,sans-serif;font-size:1.05rem;letter-spacing:.04em;text-decoration:none;color:var(--white)}
-.m-menu a:hover{color:var(--acid)}
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1050;opacity:0;visibility:hidden;transition:.3s}
-.ov.open{opacity:1;visibility:visible}
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
 
-/* Hero */
-.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding:90px 18px 50px}
-.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 25%,rgba(123,44,191,.28),transparent 55%),radial-gradient(ellipse at 80% 75%,rgba(255,45,149,.14),transparent 50%),radial-gradient(ellipse at 50% 50%,rgba(57,255,20,.04),transparent 60%)}
-.hero-img{position:absolute;width:min(400px,78vw);height:min(400px,78vw);border-radius:50%;object-fit:cover;opacity:.22;filter:grayscale(25%) contrast(1.15);z-index:1;animation:float 7s ease-in-out infinite;box-shadow:0 0 70px rgba(123,44,191,.35)}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
-.hero-in{position:relative;z-index:2}
-.hero h1{font-family:Orbitron,sans-serif;font-weight:900;font-size:clamp(2.6rem,11vw,6.5rem);letter-spacing:.06em;line-height:1.05;margin-bottom:12px;background:linear-gradient(135deg,#fff 0%,var(--violet) 35%,var(--pink) 65%,var(--acid) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:in 1s ease-out}
-.hero p{font-size:clamp(.9rem,2.8vw,1.15rem);color:var(--gray);letter-spacing:.14em;text-transform:uppercase;margin-bottom:34px;animation:in 1s .15s ease-out both}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 30px;border:2px solid var(--acid);color:var(--acid);font-family:Orbitron,sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.12em;text-decoration:none;border-radius:4px;transition:.3s;animation:in 1s .3s ease-out both;position:relative;overflow:hidden;background:transparent;cursor:pointer}
-.btn:hover{background:var(--acid);color:var(--bg);box-shadow:var(--glow-a);transform:translateY(-2px)}
-@keyframes in{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-.floats{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
-.fl{position:absolute;font-family:Orbitron,sans-serif;font-size:clamp(.45rem,1.3vw,.65rem);color:rgba(57,255,20,.22);letter-spacing:.1em;animation:drift 22s linear infinite;white-space:nowrap}
-@keyframes drift{from{transform:translateY(105vh);opacity:0}8%{opacity:1}90%{opacity:1}to{transform:translateY(-80px);opacity:0}}
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            padding: 50px 45px;
+            max-width: 620px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+            position: relative;
+            z-index: 10;
+            animation: fadeIn 1.5s ease-out;
+        }
 
-/* Sections */
-section{padding:88px 20px;max-width:1100px;margin:0 auto;position:relative}
-.st{font-family:Orbitron,sans-serif;font-size:clamp(1.7rem,4.5vw,2.7rem);font-weight:700;letter-spacing:.05em;margin-bottom:12px}
-.st span{background:linear-gradient(90deg,var(--acid),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sd{color:var(--gray);max-width:520px;margin-bottom:42px;font-size:1.02rem}
-.rev{opacity:0;transform:translateY(26px);transition:opacity .65s,transform .65s}
-.rev.on{opacity:1;transform:none}
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
-/* Timeline */
-.tl{position:relative;padding-left:28px}
-.tl::before{content:'';position:absolute;left:7px;top:0;bottom:0;width:2px;background:linear-gradient(var(--acid),var(--pink),var(--violet))}
-.ti{position:relative;margin-bottom:28px;padding:20px;background:var(--card);border-radius:var(--r);border:1px solid rgba(199,125,255,.14);transition:transform .25s,box-shadow .25s;cursor:default}
-.ti:hover{transform:translateX(6px);box-shadow:var(--glow-v);border-color:var(--violet)}
-.ti::before{content:'';position:absolute;left:-25px;top:26px;width:12px;height:12px;background:var(--acid);border-radius:50%;box-shadow:var(--glow-a)}
-.ty{font-family:Orbitron,sans-serif;color:var(--acid);font-size:.78rem;letter-spacing:.1em;margin-bottom:6px}
-.tt{font-size:1.1rem;font-weight:600;margin-bottom:6px}
-.tx{color:var(--gray);font-size:.92rem}
+        .year {
+            font-size: 4.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #ffd700, #ff9a9e, #fad0c4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
 
-/* Discography */
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
-.fb{padding:7px 15px;border:1px solid rgba(199,125,255,.28);background:0;color:var(--gray);border-radius:20px;font-size:.8rem;cursor:pointer;transition:.2s}
-.fb:hover,.fb.on{border-color:var(--acid);color:var(--acid);box-shadow:var(--glow-a)}
-.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
-.ac{background:var(--card);border-radius:12px;overflow:hidden;border:1px solid rgba(199,125,255,.12);cursor:pointer;transition:transform .3s,box-shadow .3s;position:relative}
-.ac:hover{transform:translateY(-7px) scale(1.02);box-shadow:0 18px 36px rgba(123,44,191,.32);border-color:var(--pink)}
-.ac img{aspect-ratio:1;width:100%;object-fit:cover;background:#160a28}
-.ain{padding:12px}
-.an{font-weight:600;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ay{font-size:.75rem;color:var(--gray);margin-top:2px}
-.atag{position:absolute;top:8px;right:8px;background:rgba(7,4,15,.85);padding:2px 7px;border-radius:4px;font-size:.6rem;letter-spacing:.05em;color:var(--acid);border:1px solid rgba(57,255,20,.3)}
+        @keyframes glow {
+            from {
+                filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.4));
+            }
+            to {
+                filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.8));
+            }
+        }
 
-/* Modal */
-.modal{position:fixed;inset:0;background:rgba(4,2,10,.93);z-index:2000;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;transition:.3s}
-.modal.open{opacity:1;visibility:visible}
-.mbox{background:var(--bg2);border-radius:16px;max-width:580px;width:100%;max-height:90vh;overflow-y:auto;border:1px solid rgba(199,125,255,.22);transform:scale(.92);transition:transform .3s;position:relative}
-.modal.open .mbox{transform:scale(1)}
-.mx{position:absolute;top:12px;right:12px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:1.2rem;cursor:pointer;z-index:5}
-.mx:hover{background:var(--pink)}
-.mcov{width:100%;aspect-ratio:1;max-height:280px;object-fit:cover}
-.mbody{padding:20px}
-.mt{font-family:Orbitron,sans-serif;font-size:1.35rem;margin-bottom:6px}
-.mm{color:var(--gray);font-size:.85rem;margin-bottom:12px}
-.md{color:var(--gray);margin-bottom:16px;font-size:.95rem}
-.trk{list-style:none}
-.trk li{padding:7px 0;border-bottom:1px solid rgba(255,255,255,.05);display:flex;gap:10px;font-size:.88rem}
-.trk li span:first-child{color:var(--acid);font-family:Orbitron,sans-serif;font-size:.7rem;min-width:22px}
+        h1 {
+            font-size: 2.1rem;
+            margin-bottom: 18px;
+            color: #ffd700;
+            letter-spacing: 1px;
+        }
 
-/* UFO */
-.ufo{max-width:none;padding:100px 20px;background:linear-gradient(180deg,var(--bg),#0c051c 45%,#14072a);position:relative;overflow:hidden}
-.stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 10% 20%,#fff,transparent),radial-gradient(1px 1px at 30% 60%,rgba(255,255,255,.5),transparent),radial-gradient(1.5px 1.5px at 70% 30%,#fff,transparent),radial-gradient(1px 1px at 85% 70%,rgba(255,255,255,.4),transparent),radial-gradient(1px 1px at 50% 80%,#fff,transparent);background-size:220px 110px;animation:stars 50s linear infinite;opacity:.55}
-@keyframes stars{to{background-position:220px 110px}}
-.pl{position:absolute;border-radius:50%;opacity:.35;animation:float 9s ease-in-out infinite}
-.pl1{width:70px;height:70px;background:radial-gradient(circle at 30% 30%,var(--pink),#3a0055);top:12%;left:8%}
-.pl2{width:42px;height:42px;background:radial-gradient(circle at 30% 30%,var(--acid),#143a08);bottom:18%;right:10%;animation-delay:-3s}
-.pl3{width:26px;height:26px;background:radial-gradient(circle at 30% 30%,var(--violet),#1e0840);top:38%;right:18%;animation-delay:-5s}
-.ufo-in{position:relative;z-index:2;max-width:860px;margin:0 auto;text-align:center}
-.ufo-cov{width:min(260px,68vw);border-radius:14px;margin:0 auto 26px;box-shadow:0 0 50px rgba(199,125,255,.38);border:2px solid rgba(199,125,255,.28);animation:float 6s ease-in-out infinite}
-.ufo h2{font-family:Orbitron,sans-serif;font-size:clamp(1.9rem,5.5vw,3.2rem);background:linear-gradient(90deg,var(--violet),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:10px}
-.ufo-t{color:var(--gray);max-width:500px;margin:0 auto 26px;font-size:1.02rem}
-.ufo-l{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.ul{padding:11px 24px;border:1px solid var(--violet);color:var(--violet);text-decoration:none;border-radius:4px;font-family:Orbitron,sans-serif;font-size:.75rem;letter-spacing:.08em;transition:.25s}
-.ul:hover{background:var(--violet);color:var(--bg);box-shadow:var(--glow-v)}
+        .name {
+            font-size: 2.7rem;
+            font-weight: 600;
+            color: #ff9a9e;
+            margin: 12px 0 28px;
+            text-shadow: 0 0 15px rgba(255, 154, 158, 0.5);
+        }
 
-/* Flexicon */
-.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-bottom:32px}
-.fc{background:var(--card);border:1px solid rgba(57,255,20,.18);border-radius:12px;padding:24px 12px;text-align:center;cursor:pointer;transition:.25s;font-family:Orbitron,sans-serif;font-size:1.15rem;font-weight:700;color:var(--acid);overflow:hidden}
-.fc:hover{transform:scale(1.04);box-shadow:var(--glow-a);border-color:var(--acid)}
-.fc.open{background:linear-gradient(135deg,rgba(57,255,20,.08),rgba(255,45,149,.08))}
-.fm{font-family:Inter,sans-serif;font-size:.75rem;font-weight:400;color:var(--gray);margin-top:8px;opacity:0;max-height:0;overflow:hidden;transition:.35s}
-.fc.open .fm{opacity:1;max-height:110px}
-.rbtn{display:block;margin:0 auto;padding:12px 28px;border:2px solid var(--pink);background:0;color:var(--pink);font-family:Orbitron,sans-serif;font-size:.8rem;letter-spacing:.1em;border-radius:4px;cursor:pointer;transition:.25s}
-.rbtn:hover{background:var(--pink);color:var(--bg);box-shadow:var(--glow-p)}
+        p {
+            font-size: 1.18rem;
+            line-height: 1.75;
+            color: #e8e8e8;
+            margin-bottom: 18px;
+        }
 
-/* Photos */
-.ptabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-.pt{padding:7px 14px;border:1px solid rgba(199,125,255,.22);background:0;color:var(--gray);border-radius:20px;font-size:.8rem;cursor:pointer;transition:.2s}
-.pt.on,.pt:hover{border-color:var(--pink);color:var(--pink)}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
-.pi{aspect-ratio:1;border-radius:10px;overflow:hidden;cursor:pointer;background:#160a28;position:relative}
-.pi img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
-.pi:hover img{transform:scale(1.07)}
+        .wish {
+            font-size: 1.12rem;
+            color: #fad0c4;
+            font-style: italic;
+            margin-top: 28px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+        }
 
-/* Lightbox */
-.lb{position:fixed;inset:0;background:rgba(0,0,0,.96);z-index:3000;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:.3s}
-.lb.open{opacity:1;visibility:visible}
-.lb img{max-width:92vw;max-height:86vh;object-fit:contain;border-radius:6px}
-.lbx,.lbp,.lbn{position:absolute;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:1.3rem;cursor:pointer}
-.lbx{top:16px;right:16px}.lbp{left:14px;top:50%;transform:translateY(-50%)}.lbn{right:14px;top:50%;transform:translateY(-50%)}
-.lbx:hover,.lbp:hover,.lbn:hover{background:var(--pink)}
+        .sparkles {
+            font-size: 1.8rem;
+            margin: 18px 0;
+            letter-spacing: 8px;
+        }
 
-/* Final */
-.final{min-height:75vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 20px;position:relative;overflow:hidden;max-width:none}
-.fbg{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(123,44,191,.18),transparent 55%),radial-gradient(ellipse at 30% 70%,rgba(255,45,149,.1),transparent 50%)}
-.fq{font-family:Orbitron,sans-serif;font-size:clamp(1.5rem,4.8vw,2.9rem);font-weight:700;line-height:1.3;max-width:860px;margin-bottom:22px;background:linear-gradient(135deg,#fff,var(--pink),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;position:relative;z-index:2;opacity:0;transform:translateY(24px);transition:all .9s cubic-bezier(.4,0,.2,1)}
-.fq.on{opacity:1;transform:none}
-.fs{color:var(--gray);font-size:1.05rem;max-width:460px;position:relative;z-index:2;opacity:0;transition:opacity .9s .35s}
-.fq.on+.fs{opacity:1}
+        .footer {
+            margin-top: 32px;
+            font-size: 1rem;
+            color: #bbb;
+        }
 
-/* UI bits */
-.btop{position:fixed;bottom:20px;right:20px;width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid rgba(57,255,20,.28);color:var(--acid);font-size:1.1rem;cursor:pointer;z-index:900;opacity:0;visibility:hidden;transition:.25s;display:grid;place-items:center}
-.btop.on{opacity:1;visibility:visible}
-.btop:hover{box-shadow:var(--glow-a);transform:translateY(-2px)}
-.viz{position:fixed;bottom:0;left:0;right:0;height:36px;display:flex;align-items:flex-end;justify-content:center;gap:2px;z-index:40;pointer-events:none;opacity:.35}
-.vb{width:3px;background:linear-gradient(to top,var(--acid),var(--pink));border-radius:2px 2px 0 0}
-.toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--card);border:1px solid var(--acid);padding:10px 20px;border-radius:8px;font-size:.88rem;z-index:5000;opacity:0;transition:.35s;pointer-events:none;max-width:88vw;text-align:center}
-.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-.secret{position:fixed;inset:0;background:#000;z-index:4000;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:.45s}
-.secret.open{opacity:1;visibility:visible}
-.stxt{font-family:Orbitron,sans-serif;font-size:clamp(.7rem,2.8vw,1.1rem);color:var(--acid);text-align:center;line-height:2;letter-spacing:.08em}
-.sc{margin-top:36px;padding:9px 22px;border:1px solid var(--acid);background:0;color:var(--acid);cursor:pointer;font-family:Orbitron,sans-serif;font-size:.8rem}
+        /* Мерцающие звёздочки */
+        .star {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 6px 2px #fff;
+            animation: twinkle 2s infinite alternate;
+            z-index: 0;
+        }
 
-@media(max-width:768px){
-  .nav-links{display:none}.burger{display:flex}
-  section{padding:64px 14px}
-  .agrid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
-  .fgrid{grid-template-columns:repeat(2,1fr)}
-  .pgrid{grid-template-columns:repeat(2,1fr)}
-  .hero-img{opacity:.14}
-}
-@media(max-width:420px){
-  .agrid{grid-template-columns:repeat(2,1fr)}
-  .fb,.pt{padding:6px 11px;font-size:.72rem}
-}
-</style>
+        @keyframes twinkle {
+            from { opacity: 0.3; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1.2); }
+        }
+    </style>
 </head>
 <body>
+    <!-- Снежинки -->
+    <div id="snow"></div>
 
-<div id="loader">
-  <div class="loader-logo">GONE.Fludd</div>
-  <div class="loader-bar"><div class="loader-fill" id="lfill"></div></div>
-</div>
+    <div class="card">
+        <div class="year">2027</div>
+        <div class="sparkles">✨ ❄️ ✨</div>
+        
+        <h1>С Наступающим Новым Годом!</h1>
+        
+        <div class="name">Яночка 💖</div>
+        
+        <p>
+            В эти волшебные минуты, когда старый год уходит, а новый уже стучится в дверь, 
+            хочу сказать тебе самые тёплые слова.
+        </p>
 
-<div class="cur" id="cur"></div>
-<div class="cur-dot" id="cdot"></div>
+        <p>
+            Пусть 2027 год станет для тебя годом настоящей радости и исполнения желаний. 
+            Пусть каждый день приносит улыбки, а каждая неделя — новые приятные открытия. 
+            Желаю, чтобы всё, о чём ты мечтаешь, обязательно сбывалось, а трудности обходили стороной.
+        </p>
 
-<nav id="nav">
-  <a href="#hero" class="logo" id="logo">GONE.Fludd</a>
-  <ul class="nav-links">
-    <li><a href="#about">О нём</a></li>
-    <li><a href="#discography">Дискография</a></li>
-    <li><a href="#ufo">UFO LUV</a></li>
-    <li><a href="#flexicon">Флексикон</a></li>
-    <li><a href="#photos">Архив</a></li>
-  </ul>
-  <div class="nav-r">
-    <button class="ibtn" id="snd" title="Звук">🔊</button>
-    <button class="ibtn" id="thm" title="Тема">◐</button>
-    <button class="burger" id="brg" aria-label="Меню"><span></span><span></span><span></span></button>
-  </div>
-</nav>
-<div class="ov" id="ov"></div>
-<div class="m-menu" id="mm">
-  <a href="#about">О нём</a>
-  <a href="#discography">Дискография</a>
-  <a href="#ufo">UFO LUV</a>
-  <a href="#flexicon">Флексикон</a>
-  <a href="#photos">Архив</a>
-  <a href="#final">Финал</a>
-</div>
-
-<section class="hero" id="hero">
-  <div class="hero-bg"></div>
-  <div class="floats" id="floats"></div>
-  <img class="hero-img" src="https://cdn.ruwiki.ru/commonswiki/files/3/3e/GONE.Fludd_in_moscow_concert_in_club_milk.jpg" alt="GONE.Fludd" onerror="this.style.display='none'">
-  <div class="hero-in">
-    <h1>GONE.Fludd</h1>
-    <p>Добро пожаловать в мир флексикона</p>
-    <a href="#about" class="btn">Исследовать →</a>
-  </div>
-</section>
-
-<section id="about">
-  <h2 class="st rev"><span>Об артисте</span></h2>
-  <p class="sd rev">Александр Смирнов — создатель собственной вселенной, где рэп встречается с психоделикой, а сленг становится языком поколения.</p>
-  <div class="tl">
-    <div class="ti rev"><div class="ty">1994</div><div class="tt">Рождение</div><div class="tx">Александр Александрович Смирнов родился 4 июля 1994 в Полярном (Мурманская область). Детство — в подмосковном Тучково.</div></div>
-    <div class="ti rev"><div class="ty">2009–2013</div><div class="tt">Midnight Tramp Gang → Sabbat Cult</div><div class="tx">В школе с Iroh и Superior.Cat.Proteus создаёт объединение. Псевдоним — отсылка к алхимику Роберту Фладду. «Gone» — ушедший, потерянный.</div></div>
-    <div class="ti rev"><div class="ty">2015</div><div class="tt">Формы и Пустота</div><div class="tx">Первый сольный альбом. Оккультная эстетика эпохи Sabbat Cult. Параллельно — учёба в МАДИ.</div></div>
-    <div class="ti rev"><div class="ty">2018</div><div class="tt">Прорыв: Boys Don't Cry + Суперчуитс</div><div class="tx">«Мамбл», «Кубик льда», «Дрипсэт», «Сахарный человек». Рождение флексикона. Основание Glam Go Gang! с Iroh, Cakeboy и Flipper Floyd.</div></div>
-    <div class="ti rev"><div class="ty">2019–2021</div><div class="tt">Эволюция</div><div class="tx">«Одиночная психическая атака» — тёмный поворот. Voodoo Child — магия. Lil Chill — космос и радио «Шипучка».</div></div>
-    <div class="ti rev"><div class="ty">2024–2026</div><div class="tt">FLUDDALITY и дальше</div><div class="tx">Масштабный FLUDDALITY, акустика, первые стадионные концерты. Вселенная продолжает расширяться.</div></div>
-  </div>
-</section>
-
-<section id="discography">
-  <h2 class="st rev"><span>Дискография</span></h2>
-  <p class="sd rev">Коллекция релизов. Нажми на пластинку — откроется подробности.</p>
-  <div class="filters rev">
-    <button class="fb on" data-f="all">Все</button>
-    <button class="fb" data-f="album">Альбомы</button>
-    <button class="fb" data-f="ep">EP</button>
-    <button class="fb" data-f="2018">2018</button>
-    <button class="fb" data-f="2020+">2020+</button>
-  </div>
-  <div class="agrid" id="agrid"></div>
-</section>
-
-<section class="ufo" id="ufo">
-  <div class="stars"></div>
-  <div class="pl pl1"></div><div class="pl pl2"></div><div class="pl pl3"></div>
-  <div class="ufo-in">
-    <img class="ufo-cov rev" src="https://upload.wikimedia.org/wikipedia/ru/5/57/Lil_Chill.jpeg" alt="Lil Chill" onerror="this.src='https://images.genius.com/a5c496bdbac6a7902a5b31604f1bccb8.1000x1000x1.png'">
-    <h2 class="rev">UFO LUV</h2>
-    <p class="ufo-t rev">История инопланетянина Скр, который влюбился в девушку с Земли. Он выжигает круги на полях, звонит на радио «Шипучка» и пытается донести чувства. Космическая сказка о невозможной любви — одна из самых атмосферных песен Фладды.</p>
-    <div class="ufo-l rev">
-      <a class="ul" href="https://www.youtube.com/watch?v=MT2A_VSIg-I" target="_blank" rel="noopener">Клип / Трек</a>
-      <a class="ul" href="https://www.youtube.com/watch?v=n2pQUor0sJI" target="_blank" rel="noopener">Live-версия</a>
-      <a class="ul" href="https://open.spotify.com/track/2DYfqhLc12IFOsIvXzV1Ma" target="_blank" rel="noopener">Spotify</a>
+        <p>
+            Пусть рядом с тобой всегда будут люди, которые ценят, поддерживают и любят. 
+            Пусть в доме царит уют и тепло, в сердце — спокойствие, а в жизни — место для ярких моментов, 
+            путешествий, смеха и маленьких чудес.
+        </p>
+        
+        <p class="wish">
+            Желаю тебе крепкого здоровья, внутренней силы, вдохновения и лёгкости.<br>
+            Пусть новый год будет щедрым на любовь, удачу и самые светлые эмоции!<br>
+            Счастья тебе, Яночка, в каждом новом дне!
+        </p>
+        
+        <div class="sparkles">🎄 🥂 🎆</div>
+        
+        <div class="footer">
+            С любовью и самыми тёплыми пожеланиями ❤️
+        </div>
     </div>
-  </div>
-</section>
 
-<section id="flexicon">
-  <h2 class="st rev"><span>Флексикон</span></h2>
-  <p class="sd rev">Собственный язык GONE.Fludd. Нажми на слово — откроется отсылка. Или доверься случайности.</p>
-  <div class="fgrid" id="fgrid"></div>
-  <button class="rbtn rev" id="rflex">Что за флексикон?</button>
-</section>
+    <script>
+        // Создаём снежинки
+        const snowContainer = document.getElementById('snow');
+        const snowflakes = ['❄', '❅', '❆', '✦', '✧'];
 
-<section id="photos">
-  <h2 class="st rev"><span>Фото-архив</span></h2>
-  <p class="sd rev">Моменты со сцены, из клипов и фотосессий.</p>
-  <div class="ptabs rev">
-    <button class="pt on" data-c="all">Все</button>
-    <button class="pt" data-c="concert">Концерты</button>
-    <button class="pt" data-c="promo">Фотосессии</button>
-    <button class="pt" data-c="era">Эпохи</button>
-  </div>
-  <div class="pgrid" id="pgrid"></div>
-</section>
+        for (let i = 0; i < 60; i++) {
+            const flake = document.createElement('div');
+            flake.className = 'snowflake';
+            flake.textContent = snowflakes[Math.floor(Math.random() * snowflakes.length)];
+            flake.style.left = Math.random() * 100 + 'vw';
+            flake.style.fontSize = (Math.random() * 1.2 + 0.6) + 'em';
+            flake.style.animationDuration = (Math.random() * 8 + 6) + 's';
+            flake.style.animationDelay = (Math.random() * 5) + 's';
+            flake.style.opacity = Math.random() * 0.7 + 0.3;
+            snowContainer.appendChild(flake);
+        }
 
-<section class="final" id="final">
-  <div class="fbg"></div>
-  <h2 class="fq" id="fq">«А мне Gone.Fludd дороже родины»</h2>
-  <p class="fs">GONE.Fludd — это не просто музыка. Это отдельная вселенная.</p>
-</section>
-
-<div class="modal" id="modal">
-  <div class="mbox">
-    <button class="mx" id="mx">×</button>
-    <img class="mcov" id="mcov" alt="">
-    <div class="mbody">
-      <h3 class="mt" id="mt"></h3>
-      <div class="mm" id="mm"></div>
-      <p class="md" id="md"></p>
-      <ul class="trk" id="mtrk"></ul>
-    </div>
-  </div>
-</div>
-
-<div class="lb" id="lb">
-  <button class="lbx" id="lbx">×</button>
-  <button class="lbp" id="lbp">‹</button>
-  <button class="lbn" id="lbn">›</button>
-  <img id="limg" alt="">
-</div>
-
-<div class="secret" id="secret">
-  <div class="stxt">132<br>ТЫ НАШЁЛ СЕКРЕТ<br><br>чуитс навсегда<br>в сердце флексикона</div>
-  <button class="sc" id="sc">Закрыть портал</button>
-</div>
-
-<div class="toast" id="toast"></div>
-<button class="btop" id="btop">↑</button>
-<div class="viz" id="viz"></div>
-
-<script>
-const albums=[
-{id:1,name:"Формы и Пустота",year:2015,type:"album",
- cover:"https://i.discogs.com/3iZGeqOzTbVaZJ5e4kLnZh0R-VRuHr53OkSJWBoncAw/rs:fit/g:sm/q:90/h:599/w:400/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTcwNDA3/OTItMTU5MzExNjE1/NC0zODc0LmpwZWc.jpeg",
- desc:"Дебютный сольный альбом. Тёмный, экспериментальный, с оккультными мотивами эпохи Sabbat Cult.",
- tracks:["Интро","Формы","Пустота","и другие треки раннего периода"]},
-{id:2,name:"High Lust",year:2016,type:"ep",
- cover:"https://images.genius.com/15dec58399a8d224ed50193158277843.1000x1000x1.png",
- desc:"EP в синти-вейв и трэп-эстетике. Переходный период перед большим прорывом.",
- tracks:["LET'S BURN","SEX STYLE","TEARS&ROSES","MDMAZING"]},
-{id:3,name:"Прилунение",year:2017,type:"album",
- cover:"https://lastfm-img.freetls.fastly.net/i/u/ar0/c6ed553593c3bf3800a1c7fc69cafd28.jpg",
- desc:"Меланхоличный альбом в сотрудничестве с M00NCHILD. Космическая грусть и лирика.",
- tracks:["Билет На Луну","Выбор","Останови Меня","Лигейя","На Луне Нечем Дышать"]},
-{id:4,name:"Boys Don't Cry",year:2018,type:"album",
- cover:"https://upload.wikimedia.org/wikipedia/ru/d/d7/Boys_Don%E2%80%99t_Cry_%28GONE.Fludd%29.jpg",
- desc:"Прорывной альбом. «Мамбл», «Кубик льда», «Сети». Яркий, ироничный, с узнаваемой мультипликационной обложкой.",
- tracks:["BOYS DON'T CRY","Как делишки","Кубик льда","FUGLY","Сети","Мамбл","LAME SHIT","SERIAL CHILLER"]},
-{id:5,name:"Суперчуитс",year:2018,type:"ep",
- cover:"https://i.discogs.com/xlF10V3-XC9AxhI36aJgFkZFHIn4GJw3h5gFxXD3-f8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1Njcz/NDI5LTE1OTU2NzI0/NTUtMzQ3OC5qcGVn.jpeg",
- desc:"Идейное продолжение Boys Don't Cry. «Дрипсэт», «Сахарный человек», «Пустота». Флексикон в полном расцвете.",
- tracks:["Суперчуитс","Банановый сок","Дай пять!","Фреймдата","Дрипсэт","Сахарный человек","Пустота"]},
-{id:6,name:"Одиночная Психическая Атака",year:2019,type:"ep",
- cover:"https://upload.wikimedia.org/wikipedia/ru/a/a6/%D0%9E%D0%B4%D0%B8%D0%BD%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BF%D1%81%D0%B8%D1%85%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D0%B0%D1%82%D0%B0%D0%BA%D0%B0.jpeg",
- desc:"Тёмный и агрессивный поворот. Размышления о психике, усталости и внутреннем давлении.",
- tracks:["Агент Паранойи","Реквием Играет Тихо","HUMANSUIT","Дело","Проснулся в темноте","Kill La Kill"]},
-{id:7,name:"Voodoo Child",year:2020,type:"album",
- cover:"https://upload.wikimedia.org/wikipedia/ru/2/25/Voodoo_Child.jpeg",
- desc:"Вдохновлён Джими Хендриксом. Магия, разнообразие, фиты с bbno$, i61, Iroh, Cakeboy, Thomas Mraz.",
- tracks:["Зеркала","Могу пнуть это","I Can Kick It","Вкус яда","Алмаз сознания","Святой Грааль","Вуду"]},
-{id:8,name:"Lil Chill",year:2021,type:"ep",
- cover:"https://upload.wikimedia.org/wikipedia/ru/5/57/Lil_Chill.jpeg",
- desc:"Концепт радио «Шипучка». UFO LUV, Сок, Dream Garden. Чилл, космос и лёгкость.",
- tracks:["Радио «Шипучка»","Сок","Алло!","UFO LUV","CHILL","Делай Как Хочется","Dream Garden","Пацаны II"]},
-{id:9,name:"Digital Fantazy",year:2021,type:"ep",
- cover:"https://upload.wikimedia.org/wikipedia/ru/6/6d/Digital_Fantazy_%D0%9E%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D0%B0.png",
- desc:"Цифровая эстетика и экспериментальный звук. Атомы, Слеза Бандита, Тени Хиросимы.",
- tracks:["Атомы","Слеза Бандита","TRAXXXMANIA","Баланс","Большая Мама","Тени Хиросимы"]},
-{id:10,name:"FLUDDALITY",year:2024,type:"album",
- cover:"https://upload.wikimedia.org/wikipedia/ru/c/cc/Fluddality.jpg",
- desc:"Масштабный альбом с гигантской маской на обложке. Фиты с ЛСП, LOVV66, Cakeboy, Iroh. 15 треков.",
- tracks:["DODONPA","Лунный лик","Ути-Пути","Не одиноко","Удлинённый магазин","Рэпую","Секвойя","Шива"]},
-{id:11,name:"VK Акустика",year:2025,type:"album",
- cover:"https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/fe/8e/3b/fe8e3b30-335e-c6b3-3a3e-e91a115a74bb/ami-identity-19f2c722a6ecd7f162437547d616b54a-2025-05-12T14-44-23.626Z_cropped.png/400x400bb.jpg",
- desc:"Акустический проект с VK Музыкой. Новый взгляд на знакомые треки.",
- tracks:["Акустические версии"]},
-{id:12,name:"Любовь и Ракеты, Ч.1",year:2026,type:"album",
- cover:"https://rap-russia.ru/wp-content/uploads/2026/10/gone-fludd-album-cover.jpg",
- desc:"Новейший альбом. Стадионная эра. «Код Гиас» и новые главы вселенной.",
- tracks:["Код Гиас","Мурманск","и другие треки первой части"]}
-];
-
-const flex=[
-{w:"132",m:"Число-символ. Появляется в текстах и фанатской культуре. Код своих."},
-{w:"Чуитс",m:"Ключевое слово флексикона. Суперчуитс — стиль, вайб, свобода."},
-{w:"Швепс",m:"Сленговое слово из лексикона. Звучит как шипучий напиток и как состояние."},
-{w:"161",m:"Ещё один числовой код вселенной. Отсылка, которую знают те, кто внутри."},
-{w:"Чизарп",m:"Слово из флексикона. Острое, яркое, как сам стиль."},
-{w:"Дрипсэт",m:"Трек и состояние. Капли стиля, которые растекаются по всей сцене."},
-{w:"Флекс",m:"Не просто хвастовство. Способ существования в мире GONE.Fludd."},
-{w:"Пустота",m:"И трек, и ощущение. Между формами и пустотой — вся ранняя эстетика."}
-];
-
-const photos=[
-{s:"https://cdn.ruwiki.ru/commonswiki/files/3/3e/GONE.Fludd_in_moscow_concert_in_club_milk.jpg",c:"concert",a:"Концерт в Milk"},
-{s:"https://images.genius.com/15dec58399a8d224ed50193158277843.1000x1000x1.png",c:"promo",a:"Промо"},
-{s:"https://24smi.org/public/media/celebrity/2023/11/24/5tzufdezakjb-gone-fludd.jpg",c:"promo",a:"Портрет"},
-{s:"https://www.peoples.ru/art/music/rep/gone_fludd/uVIVLO05ojBbU.jpeg",c:"era",a:"Ранняя эпоха"},
-{s:"https://the-flow.ru/uploads/images/origin/14/93/11/40/47/b9cb130.png",c:"concert",a:"Сцена"},
-{s:"https://les.media/img/users/9367/wide_llyEiXYHJGxkQUtHI3lk.jpg",c:"concert",a:"Концерт"},
-{s:"https://lastfm-img.freetls.fastly.net/i/u/ar0/9c3bc99aded82c61dc7226f14bc369c4.jpg",c:"promo",a:"Фотосессия"},
-{s:"https://the-flow.ru/uploads/images/origin/06/70/30/82/99/88b59f9.jpg",c:"promo",a:"Портрет с дредсами"},
-{s:"https://cdn.kanobu.ru/articles/pics/e95b0969-7f08-fc3e-fa4f-035efe5d3b9d.jpg",c:"era",a:"Суперчуитс-эра"},
-{s:"https://ponominalu.ru/media/i/960x640/6a4a3bf787ae4f2366c90cef94b44e926ae98448.jpeg",c:"promo",a:"Промо 2"},
-{s:"https://upload.wikimedia.org/wikipedia/ru/d/d7/Boys_Don%E2%80%99t_Cry_%28GONE.Fludd%29.jpg",c:"era",a:"Boys Don't Cry"},
-{s:"https://upload.wikimedia.org/wikipedia/ru/c/cc/Fluddality.jpg",c:"era",a:"FLUDDALITY"}
-];
-
-const msgs=["132 — ты в теме","Чуитс не умирает","Швепс в крови","Формы и пустота внутри","Сахарный человек улыбается","UFO LUV невозможно, но мы верим","Флексикон живёт здесь"];
-
-let sound=true,curP=[...photos],lbi=0,secC=0;
-
-/* Loader */
-(()=>{let p=0;const i=setInterval(()=>{p+=Math.random()*22;if(p>=100){p=100;clearInterval(i);setTimeout(()=>document.getElementById('loader').classList.add('hide'),350)}document.getElementById('lfill').style.width=p+'%'},180)})();
-
-/* Cursor */
-if(matchMedia('(pointer:fine)').matches){
-  const c=document.getElementById('cur'),d=document.getElementById('cdot');
-  document.addEventListener('mousemove',e=>{c.style.left=e.clientX+'px';c.style.top=e.clientY+'px';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px'});
-  document.querySelectorAll('a,button,.ac,.fc,.pi,.ti').forEach(el=>{
-    el.addEventListener('mouseenter',()=>c.classList.add('on'));
-    el.addEventListener('mouseleave',()=>c.classList.remove('on'));
-  });
-}
-
-/* Floating */
-['132','ЧУИТС','ШВЕПС','ФЛЕКС','UFO','GONE','FLUDD','161'].forEach((t,i)=>{
-  const e=document.createElement('div');e.className='fl';e.textContent=t;
-  e.style.left=(Math.random()*88+5)+'%';e.style.animationDelay=(i*2.4)+'s';e.style.animationDuration=(16+Math.random()*12)+'s';
-  document.getElementById('floats').appendChild(e);
-});
-
-/* Nav */
-const brg=document.getElementById('brg'),mm=document.getElementById('mm'),ov=document.getElementById('ov');
-brg.onclick=()=>{mm.classList.toggle('open');ov.classList.toggle('open')};
-ov.onclick=()=>{mm.classList.remove('open');ov.classList.remove('open')};
-mm.querySelectorAll('a').forEach(a=>a.onclick=()=>{mm.classList.remove('open');ov.classList.remove('open')});
-let ls=0;
-window.addEventListener('scroll',()=>{
-  const n=document.getElementById('nav'),s=scrollY;
-  n.classList.toggle('hide',s>ls&&s>90);ls=s;
-  document.getElementById('btop').classList.toggle('on',s>500);
-  let cur='';document.querySelectorAll('section[id]').forEach(sec=>{if(s>=sec.offsetTop-180)cur=sec.id});
-  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+cur));
-});
-
-document.getElementById('snd').onclick=function(){sound=!sound;this.textContent=sound?'🔊':'🔇';toast(sound?'Звуки включены':'Звуки выключены')};
-document.getElementById('thm').onclick=()=>{document.body.classList.toggle('light');toast(document.body.classList.contains('light')?'Светлая тема':'Тёмная тема')};
-
-/* Albums */
-const ag=document.getElementById('agrid');
-function drawA(f='all'){
-  ag.innerHTML='';
-  let L=albums;
-  if(f==='album')L=albums.filter(a=>a.type==='album');
-  else if(f==='ep')L=albums.filter(a=>a.type==='ep');
-  else if(f==='2018')L=albums.filter(a=>a.year===2018);
-  else if(f==='2020+')L=albums.filter(a=>a.year>=2020);
-  L.forEach(a=>{
-    const c=document.createElement('div');c.className='ac';
-    c.innerHTML=`<span class="atag">${a.type==='album'?'LP':'EP'}</span><img src="${a.cover}" alt="${a.name}" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23160a28%22 width=%22200%22 height=%22200%22/%3E%3Ctext fill=%22%23c77dff%22 x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-size=%2212%22 font-family=%22sans-serif%22%3E${encodeURIComponent(a.name.slice(0,18))}%3C/text%3E%3C/svg%3E'"><div class="ain"><div class="an">${a.name}</div><div class="ay">${a.year}</div></div>`;
-    c.onclick=()=>openA(a);ag.appendChild(c);
-  });
-}
-drawA();
-document.querySelectorAll('.fb').forEach(b=>b.onclick=()=>{document.querySelectorAll('.fb').forEach(x=>x.classList.remove('on'));b.classList.add('on');drawA(b.dataset.f)});
-
-function openA(a){
-  document.getElementById('mcov').src=a.cover;
-  document.getElementById('mt').textContent=a.name;
-  document.getElementById('mm').textContent=a.year+' · '+(a.type==='album'?'Альбом':'EP');
-  document.getElementById('md').textContent=a.desc;
-  document.getElementById('mtrk').innerHTML=a.tracks.map((t,i)=>`<li><span>${String(i+1).padStart(2,'0')}</span><span>${t}</span></li>`).join('');
-  document.getElementById('modal').classList.add('open');document.body.style.overflow='hidden';
-}
-function closeM(){document.getElementById('modal').classList.remove('open');document.body.style.overflow=''}
-document.getElementById('mx').onclick=closeM;
-document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')closeM()};
-
-/* Flex */
-const fg=document.getElementById('fgrid');
-flex.forEach(f=>{
-  const c=document.createElement('div');c.className='fc';
-  c.innerHTML=`${f.w}<div class="fm">${f.m}</div>`;
-  c.onclick=()=>{c.classList.toggle('open');if(c.classList.contains('open')&&sound)toast(f.w)};
-  fg.appendChild(c);
-});
-document.getElementById('rflex').onclick=()=>{
-  const cs=[...document.querySelectorAll('.fc')];cs.forEach(c=>c.classList.remove('open'));
-  const r=cs[Math.floor(Math.random()*cs.length)];r.classList.add('open');
-  r.scrollIntoView({behavior:'smooth',block:'center'});toast('Случайный: '+r.childNodes[0].textContent.trim());
-};
-
-/* Photos */
-const pg=document.getElementById('pgrid');
-function drawP(cat='all'){
-  pg.innerHTML='';curP=cat==='all'?photos:photos.filter(p=>p.c===cat);
-  curP.forEach((p,i)=>{
-    const el=document.createElement('div');el.className='pi';
-    el.innerHTML=`<img src="${p.s}" alt="${p.a}" loading="lazy" onerror="this.parentElement.style.display='none'">`;
-    el.onclick=()=>openL(i);pg.appendChild(el);
-  });
-}
-drawP();
-document.querySelectorAll('.pt').forEach(t=>t.onclick=()=>{document.querySelectorAll('.pt').forEach(x=>x.classList.remove('on'));t.classList.add('on');drawP(t.dataset.c)});
-
-function openL(i){lbi=i;document.getElementById('limg').src=curP[lbi].s;document.getElementById('lb').classList.add('open');document.body.style.overflow='hidden'}
-function closeL(){document.getElementById('lb').classList.remove('open');document.body.style.overflow=''}
-document.getElementById('lbx').onclick=closeL;
-document.getElementById('lbp').onclick=()=>{lbi=(lbi-1+curP.length)%curP.length;document.getElementById('limg').src=curP[lbi].s};
-document.getElementById('lbn').onclick=()=>{lbi=(lbi+1)%curP.length;document.getElementById('limg').src=curP[lbi].s};
-let tx=0;
-document.getElementById('lb').addEventListener('touchstart',e=>tx=e.changedTouches[0].screenX);
-document.getElementById('lb').addEventListener('touchend',e=>{const d=e.changedTouches[0].screenX-tx;if(Math.abs(d)>50)(d>0?document.getElementById('lbp'):document.getElementById('lbn')).click()});
-
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){closeM();closeL();document.getElementById('secret').classList.remove('open')}
-  if(document.getElementById('lb').classList.contains('open')){if(e.key==='ArrowLeft')document.getElementById('lbp').click();if(e.key==='ArrowRight')document.getElementById('lbn').click()}
-});
-
-/* Reveal */
-const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.2});
-document.querySelectorAll('.rev').forEach(el=>obs.observe(el));
-obs.observe(document.getElementById('fq'));
-
-document.getElementById('btop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
-
-function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2400)}
-
-/* Viz */
-const vz=document.getElementById('viz');
-for(let i=0;i<36;i++){const b=document.createElement('div');b.className='vb';b.style.height='3px';vz.appendChild(b)}
-setInterval(()=>document.querySelectorAll('.vb').forEach(b=>b.style.height=(3+Math.random()*26)+'px'),110);
-
-/* Easter */
-document.getElementById('logo').onclick=e=>{e.preventDefault();secC++;if(secC>=5){document.getElementById('secret').classList.add('open');secC=0;toast('Портал открыт...')}};
-document.getElementById('sc').onclick=()=>document.getElementById('secret').classList.remove('open');
-document.querySelectorAll('.ti').forEach(t=>t.addEventListener('dblclick',()=>toast(msgs[Math.floor(Math.random()*msgs.length)])));
-let typed='';
-document.addEventListener('keypress',e=>{typed+=e.key.toLowerCase();if(typed.length>12)typed=typed.slice(-12);if(typed.includes('чуитс')||typed.includes('chuits')){toast('ЧУИТС АКТИВИРОВАН 💚');typed='';document.body.style.transition='filter .4s';document.body.style.filter='hue-rotate(90deg)';setTimeout(()=>document.body.style.filter='',1400)}});
-document.getElementById('fq').onclick=()=>toast('Вселенная принимает тебя');
-</script>
+        // Создаём мерцающие звёздочки
+        for (let i = 0; i < 40; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.animationDelay = (Math.random() * 2) + 's';
+            document.body.appendChild(star);
+        }
+    </script>
 </body>
 </html>
