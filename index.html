@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>С Новым Годом, Настя! ✨</title>
+    <title>Яночка, не грусти</title>
     <style>
         * {
             margin: 0;
@@ -16,253 +16,159 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: linear-gradient(135deg, #0c1445 0%, #1a237e 40%, #4a148c 100%);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            overflow-x: hidden;
-            position: relative;
-            color: #fff;
+            background: #0d1117;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            color: #e6edf3;
             padding: 40px 20px;
+            line-height: 1.65;
+            position: relative;
+            overflow: hidden;
         }
 
-        /* Снег */
-        .snowflake {
+        /* Звёзды */
+        .stars {
             position: fixed;
-            top: -20px;
-            color: #fff;
-            font-size: 1rem;
-            animation: fall linear infinite;
-            opacity: 0.8;
+            inset: 0;
             pointer-events: none;
-            text-shadow: 0 0 5px rgba(255,255,255,0.8);
-            z-index: 1;
+            z-index: 0;
         }
 
-        @keyframes fall {
-            to {
-                transform: translateY(100vh) rotate(360deg);
-            }
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #fff;
+            border-radius: 50%;
+            opacity: 0.6;
         }
 
         .card {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 24px;
-            padding: 45px 50px;
-            max-width: 620px;
-            text-align: center;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
             position: relative;
-            z-index: 10;
-            animation: fadeIn 1.2s ease-out;
+            z-index: 1;
+            background: #161b22;
+            max-width: 520px;
+            width: 100%;
+            padding: 52px 48px;
+            border-radius: 6px;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+            border: 1px solid #30363d;
+            border-top: 3px solid #8b7355;
         }
 
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .greeting {
+            font-size: 1.7rem;
+            font-weight: normal;
+            color: #f0e6d3;
+            margin-bottom: 28px;
+            letter-spacing: 0.5px;
         }
 
-        h1 {
-            font-size: 2.3rem;
-            margin-bottom: 8px;
-            background: linear-gradient(90deg, #ffd700, #ff6b6b, #ffd700);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: shine 3s linear infinite;
-        }
-
-        @keyframes shine {
-            to {
-                background-position: 200% center;
-            }
-        }
-
-        .emoji {
-            font-size: 3rem;
-            margin: 12px 0 18px;
-            animation: bounce 2s ease-in-out infinite;
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-12px); }
-        }
-
-        .intro {
-            font-size: 1.15rem;
-            line-height: 1.75;
-            margin: 18px 0 25px;
-            color: #e8e8ff;
-        }
-
-        .section-title {
-            font-size: 1.25rem;
-            color: #ffd700;
-            margin: 28px 0 14px;
-            font-weight: 600;
-        }
-
-        .wishes {
-            list-style: none;
-            text-align: left;
-            margin: 0 auto 10px;
-            max-width: 460px;
-        }
-
-        .wishes li {
-            margin: 14px 0;
+        .text {
             font-size: 1.08rem;
-            line-height: 1.55;
-            opacity: 0;
-            animation: slideIn 0.6s ease forwards;
-            padding-left: 4px;
+            color: #c9d1d9;
+            margin-bottom: 22px;
+            text-align: left;
         }
 
-        .wishes li:nth-child(1) { animation-delay: 0.3s; }
-        .wishes li:nth-child(2) { animation-delay: 0.5s; }
-        .wishes li:nth-child(3) { animation-delay: 0.7s; }
-        .wishes li:nth-child(4) { animation-delay: 0.9s; }
-        .wishes li:nth-child(5) { animation-delay: 1.1s; }
-        .wishes li:nth-child(6) { animation-delay: 1.3s; }
-        .wishes li:nth-child(7) { animation-delay: 1.5s; }
-        .wishes li:nth-child(8) { animation-delay: 1.7s; }
-
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateX(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        .extra-text {
-            font-size: 1.1rem;
-            line-height: 1.75;
-            color: #d0d0ff;
-            margin: 28px 0 10px;
-        }
-
-        .footer {
-            margin-top: 32px;
-            font-size: 1.25rem;
+        .text strong {
+            color: #f0e6d3;
             font-weight: 600;
-            color: #ffd700;
-        }
-
-        .year {
-            font-size: 1.9rem;
-            margin-top: 10px;
-            letter-spacing: 4px;
-        }
-
-        .sparkle {
-            position: absolute;
-            width: 6px;
-            height: 6px;
-            background: #ffd700;
-            border-radius: 50%;
-            box-shadow: 0 0 10px #ffd700, 0 0 20px #ffd700;
-            animation: sparkle 2s ease-in-out infinite;
-        }
-
-        @keyframes sparkle {
-            0%, 100% { opacity: 0; transform: scale(0); }
-            50% { opacity: 1; transform: scale(1); }
         }
 
         .divider {
-            width: 80px;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, #ffd700, transparent);
-            margin: 22px auto;
+            width: 48px;
+            height: 1px;
+            background: #8b7355;
+            margin: 28px 0;
+        }
+
+        .highlight-block {
+            background: #1c2128;
+            border-left: 3px solid #8b7355;
+            padding: 18px 20px;
+            margin: 28px 0;
+            font-size: 1.05rem;
+            color: #c9d1d9;
+        }
+
+        .highlight-block strong {
+            color: #f0e6d3;
+        }
+
+        .ending {
+            margin-top: 32px;
+            font-size: 1.15rem;
+            color: #f0e6d3;
+        }
+
+        .year {
+            display: block;
+            margin-top: 6px;
+            font-size: 1.35rem;
+            color: #c9a87c;
+            letter-spacing: 2px;
+        }
+
+        .footer {
+            margin-top: 36px;
+            font-size: 1rem;
+            color: #8b949e;
+            font-style: italic;
         }
     </style>
 </head>
 <body>
-    <div id="snow"></div>
+    <div class="stars" id="stars"></div>
 
     <div class="card">
-        <div class="emoji">🎄✨🎅✨🎄</div>
-        <h1>С Новым Годом, Настя!</h1>
+        <div class="greeting">Яночка...</div>
 
-        <p class="intro">
-            Дорогая Настя!<br><br>
-            В эти волшебные минуты, когда старый год уходит, а новый уже стучится в дверь,
-            хочу сказать тебе самые тёплые и искренние слова.
-            Пусть этот праздник наполнит твоё сердце радостью, а впереди ждут только
-            светлые и счастливые дни.
+        <p class="text">
+            Слушай, <strong>не расстраивайся</strong>, пожалуйста.
+            Я знаю, что тебе сейчас обидно и тяжело на душе.
+            Но правда — не стоит давать чужим словам или поступкам
+            так сильно тебя задевать.
+        </p>
+
+        <p class="text">
+            Ты гораздо сильнее и светлее, чем любые глупости вокруг.
+            То, что произошло — это просто неприятный момент.
+            Он пройдёт. А ты останешься такой же хорошей, какой и была.
         </p>
 
         <div class="divider"></div>
 
-        <div class="section-title">Пусть в новом году у тебя будет:</div>
+        <div class="highlight-block">
+            Смотри: <strong>Новый год уже здесь</strong>.<br>
+            Всё начинается заново. Чистый лист. Новые дни.<br>
+            И пусть этот год будет к тебе намного добрее.
+        </div>
 
-        <ul class="wishes">
-            <li>🌟 Море настоящего счастья, которое не заканчивается</li>
-            <li>💫 Исполнение самых заветных и смелых желаний</li>
-            <li>🎉 Яркие эмоции, смех и незабываемые моменты</li>
-            <li>💖 Крепкая любовь, нежные объятия и верные друзья</li>
-            <li>💪 Железобетонное здоровье и океан энергии</li>
-            <li>🚀 Новые возможности, рост и успехи во всём</li>
-            <li>🏠 Уютный дом, полный тепла и гармонии</li>
-            <li>🌈 Дни, в которых хочется жить и творить чудеса</li>
-        </ul>
+        <p class="ending">
+            Не грусти, Яночка
+            <span class="year">2027 уже наступил</span>
+        </p>
 
-        <div class="divider"></div>
-
-        <p class="extra-text">
-            Пусть каждый день нового года будет лучше предыдущего.
-            Пусть трудности обходят тебя стороной, а удача становится верной спутницей.
-            Пусть вокруг тебя будут только хорошие люди, а в душе — спокойствие и уверенность.
-            <br><br>
-            Желаю, чтобы ты всегда верила в себя, шла к своим мечтам смело
-            и никогда не забывала, какая ты замечательная.
-            <br><br>
-            Спасибо, что ты есть. Ты — настоящее сокровище!
+        <p class="text" style="margin-top: 24px;">
+            Всё будет хорошо.<br>
+            Правда.
         </p>
 
         <div class="footer">
-            С огромной любовью и наилучшими пожеланиями!
-            <div class="year">С Новым 2027 Годом!</div>
+            Ты не одна
         </div>
     </div>
 
     <script>
-        // Снежинки
-        const snowContainer = document.getElementById('snow');
-        const snowflakes = ['❄', '❅', '❆', '✦', '✧'];
-
-        for (let i = 0; i < 55; i++) {
-            const flake = document.createElement('div');
-            flake.className = 'snowflake';
-            flake.textContent = snowflakes[Math.floor(Math.random() * snowflakes.length)];
-            flake.style.left = Math.random() * 100 + 'vw';
-            flake.style.fontSize = (Math.random() * 1.2 + 0.6) + 'rem';
-            flake.style.animationDuration = (Math.random() * 8 + 6) + 's';
-            flake.style.animationDelay = (Math.random() * 5) + 's';
-            snowContainer.appendChild(flake);
-        }
-
-        // Искры
-        const card = document.querySelector('.card');
-        for (let i = 0; i < 14; i++) {
-            const spark = document.createElement('div');
-            spark.className = 'sparkle';
-            spark.style.left = Math.random() * 100 + '%';
-            spark.style.top = Math.random() * 100 + '%';
-            spark.style.animationDelay = (Math.random() * 2) + 's';
-            card.appendChild(spark);
+        const stars = document.getElementById('stars');
+        for (let i = 0; i < 80; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.opacity = (Math.random() * 0.7 + 0.2).toFixed(2);
+            star.style.width = star.style.height = (Math.random() * 2 + 1) + 'px';
+            stars.appendChild(star);
         }
     </script>
 </body>
